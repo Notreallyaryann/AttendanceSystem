@@ -2,6 +2,18 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import db from "./utils/db.js"; 
+import studentRoutes from "./routes/student.routes.js";
+import classRoutes from "./routes/class.routes.js";
+import userRoutes from "./routes/user.routes.js";
+
+import attendanceHistoryRoutes from "./routes/attendanceHistory.routes.js";
+
+
+
+
+
+
+
 
 dotenv.config();
 
@@ -13,11 +25,22 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Test 
+// Test route
 app.get("/", (req, res) => {
   res.send("Server is running");
 });
 
+// Student routes
+app.use("/api/students", studentRoutes);
+//class route
+app.use("/api/class", classRoutes);
+
+//user route
+app.use("/api/user", userRoutes);
+
+//attendance history route
+
+app.use("/api/attendance", attendanceHistoryRoutes);
 
 const startServer = async () => {
   try {
@@ -27,10 +50,11 @@ const startServer = async () => {
     });
   } catch (error) {
     console.error("Failed to connect to DB", error);
-    process.exit(1); // stop the server
+    process.exit(1); 
   }
 };
 
 startServer();
+
 
 

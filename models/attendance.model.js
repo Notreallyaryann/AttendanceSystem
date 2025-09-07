@@ -33,6 +33,6 @@ const attendanceSchema=new mongoose.Schema({
 
 
 
-const Attendance=mongoose.model("Attendance",attendanceSchema)
+const Attendance=mongoose.models.Attendance ||mongoose.model("Attendance",attendanceSchema)
 
 export default Attendance
