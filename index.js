@@ -25,10 +25,7 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Test route
-app.get("/", (req, res) => {
-  res.send("Server is running");
-});
+
 
 // Student routes
 app.use("/api/students", studentRoutes);
